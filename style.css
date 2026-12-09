@@ -139,7 +139,7 @@ header {
 }
 
 /* I use this style for the small introductory headings */
-.eyebrow {
+.sub-title {
     color: #D6A84B;
     font-weight: bold;
     letter-spacing: 2px;
@@ -160,7 +160,7 @@ header {
 }
 
 /* I set the size and spacing of the welcome paragraph */
-.welcome-content>p:not(.eyebrow) {
+.welcome-content>p:not(.sub-title) {
     font-size: 18px;
     margin-bottom: 30px;
     max-width: 600px;
@@ -239,7 +239,7 @@ header {
 
 /* I keep the introduction paragraph a little softer than the heading */
 .section-heading>p:last-child {
-    color: #CBD5E1;
+    color: #626D7D;
     font-size: 17px;
 }
 
@@ -291,35 +291,8 @@ header {
 
 /* I set a softer text colour for the card descriptions */
 .feature-card p {
-    color: #CBD5E1;
+    color: #626D7D;
 }
-
-
-/* ==========================================
-   CALL TO ACTION SECTION
-   Encourages visitors to contact the academy
-========================================== */
-
-/* I use a navy background here and centre the content */
-.call-to-action {
-    background-color: #101F3C;
-    color: #FFFFFF;
-    text-align: center;
-    padding: 70px 20px;
-}
-
-/* I set the size and spacing of this heading */
-.call-to-action h2 {
-    font-size: 32px;
-    margin-bottom: 15px;
-}
-
-/* I style the short paragraph underneath the heading */
-.call-to-action p {
-    margin-bottom: 25px;
-    color: #DCE2ED;
-}
-
 
 /* ==========================================
    FOOTER
@@ -442,11 +415,6 @@ footer {
         font-size: 28px;
     }
 
-    /* I make the call to action heading smaller on mobile */
-    .call-to-action h2 {
-        font-size: 26px;
-    }
-
 }
 
 
@@ -494,7 +462,7 @@ footer {
 
 /* ==========================================
    OUR STORY SECTION
-   This places the story text beside its image or video
+   This places the story text beside the video
 ========================================== */
 
 .our-story {
@@ -516,17 +484,9 @@ footer {
 }
 
 /* This gives the story paragraphs some space between them */
-.story-content p:not(.eyebrow) {
-    color: #CBD5E1;
+.story-content p:not(.sub-title) {
+    color: #626D7D;
     margin-bottom: 15px;
-}
-
-/* I use this to size the story image if one is used */
-.story-image img {
-    width: 100%;
-    height: 380px;
-    object-fit: cover;
-    border-radius: 10px;
 }
 
 
@@ -555,8 +515,8 @@ footer {
 }
 
 /* I set the size and spacing of the mission paragraphs */
-.mission-content p:not(.eyebrow) {
-    color: #CBD5E1;
+.mission-content p:not(.sub-title) {
+    color: #626D7D;
     font-size: 17px;
     margin-bottom: 15px;
 }
@@ -587,7 +547,7 @@ footer {
 
 /* I style the short paragraph underneath the heading */
 .values-heading>p:last-child {
-    color: #CBD5E1;
+    color: #626D7D;
     font-size: 17px;
 }
 
@@ -632,34 +592,8 @@ footer {
 
 /* I set the text colour for the value descriptions */
 .value-card p {
-    color: #CBD5E1;
+    color: #626D7D;
 }
-
-
-/* ==========================================
-   ABOUT PAGE CALL TO ACTION
-   This section gives visitors a link to explore my classes
-========================================== */
-
-.about-cta {
-    background-color: #101F3C;
-    color: #FFFFFF;
-    text-align: center;
-    padding: 70px 20px;
-}
-
-/* I set the size and spacing of this heading */
-.about-cta h2 {
-    font-size: 32px;
-    margin-bottom: 15px;
-}
-
-/* I style the short paragraph underneath the heading */
-.about-cta p {
-    color: #DCE2ED;
-    margin-bottom: 25px;
-}
-
 
 /* ==========================================
    ABOUT PAGE RESPONSIVE DESIGN
@@ -673,15 +607,10 @@ footer {
         font-size: 34px;
     }
 
-    /* The story text and image stack vertically on smaller screens */
+    /* The story text and video stack vertically on smaller screens */
     .our-story {
         grid-template-columns: 1fr;
         gap: 30px;
-    }
-
-    /* I reduce the image height so it fits better on a phone */
-    .story-image img {
-        height: 280px;
     }
 
     /* The value cards stack vertically on smaller screens */
@@ -692,11 +621,6 @@ footer {
     /* I reduce the mission heading size for mobile */
     .mission-content h2 {
         font-size: 28px;
-    }
-
-    /* I reduce the call to action heading size for mobile */
-    .about-cta h2 {
-        font-size: 26px;
     }
 
 }
@@ -797,7 +721,7 @@ footer {
 }
 
 .class-content>p {
-    color: #CBD5E1;
+    color: #555;
     line-height: 1.7;
     margin-bottom: 20px;
 }
@@ -812,7 +736,7 @@ footer {
 }
 
 .class-details p {
-    color: #CBD5E1;
+    color: #555;
     margin: 8px 0;
     font-size: 14px;
 }
@@ -828,12 +752,82 @@ footer {
 }
 
 
+/* Search options above my class cards */
+.class-search {
+    max-width: 1100px;
+    margin: 0 auto 30px;
+
+    display: flex;
+    gap: 15px;
+}
+
+/* Search box and instrument dropdown */
+.class-search input,
+.class-search select {
+    padding: 13px 15px;
+    border: 1px solid #d5d9e0;
+    border-radius: 6px;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+/* Give the search box more room */
+.class-search input {
+    flex: 1;
+}
+
+/* Keep the dropdown a sensible width */
+.class-search select {
+    width: 220px;
+}
+
+/* Stack the search options on smaller screens */
+@media (max-width: 600px) {
+    .class-search {
+        flex-direction: column;
+    }
+
+    .class-search select {
+        width: 100%;
+    }
+}
+
+
 /* This section explains who can join my classes */
 .who-can-join {
-    padding: 70px 8%;
     background-color: white;
 }
 
+
+/* Facilities section */
+.facilities-section {
+    padding: 40px 8%;
+    background-color: #FFFFFF;
+}
+
+.facilities-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.facility-card {
+    background-color: #F5F7FA;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.facility-card h3 {
+    color: #101F3C;
+    margin-bottom: 15px;
+}
+
+.facility-card p {
+    color: #626D7D;
+    line-height: 1.7;
+}
 
 /* I adjust the class layout for smaller screens */
 @media (max-width: 768px) {
@@ -852,6 +846,11 @@ footer {
 
     .class-image img {
         height: 220px;
+    }
+
+    /* Facility cards stack vertically on smaller screens */
+    .facilities-grid {
+        grid-template-columns: 1fr;
     }
 
 }
@@ -962,7 +961,7 @@ footer {
 }
 
 .event-content>p:not(.event-date) {
-    color: #CBD5E1;
+    color: #555;
     line-height: 1.7;
     font-size: 14px;
     margin-bottom: 20px;
@@ -1038,7 +1037,7 @@ footer {
 }
 
 .news-article-content>p:last-child {
-    color: #CBD5E1;
+    color: #555;
     line-height: 1.7;
 }
 
@@ -1219,7 +1218,7 @@ footer {
 }
 
 .contact-form-container>p {
-    color: #CBD5E1;
+    color: #555;
     line-height: 1.7;
     margin-bottom: 25px;
 }
@@ -1313,64 +1312,31 @@ footer {
 
 }
 
-
-/* Search options above my class cards */
-.class-search {
-    max-width: 1100px;
-    margin: 0 auto 30px;
-
-    display: flex;
-    gap: 15px;
-}
-
-/* Search box and instrument dropdown */
-.class-search input,
-.class-search select {
-    padding: 13px 15px;
-    border: 1px solid #d5d9e0;
-    border-radius: 6px;
-    font-size: 15px;
-    font-family: inherit;
-}
-
-/* Give the search box more room */
-.class-search input {
-    flex: 1;
-}
-
-/* Keep the dropdown a sensible width */
-.class-search select {
-    width: 220px;
-}
-
-/* Stack the search options on smaller screens */
-@media (max-width: 600px) {
-    .class-search {
-        flex-direction: column;
-    }
-
-    .class-search select {
-        width: 100%;
-    }
-}
-
-
 /* ==================================
    DARK MODE
    Changes pages to a darker theme
    when clicking the dark mode button
 ================================== */
-/* Theme button for switching between light and dark mode */
-
-.theme-toggle:hover {
-    background-color: #D6A84B;
-}
-
 
 /* Dark mode colours for the website */
 body.dark-mode {
     background-color: #101D35;
     color: #E2E8F0;
+}
+
+/* Facilities section in dark mode */
+body.dark-mode .facilities-section {
+    background-color: #101D35;
+    color: #FFFFFF;
+}
+
+body.dark-mode .facility-card {
+    background-color: #1B2A44;
+}
+
+body.dark-mode .facility-card h3,
+body.dark-mode .facility-card p {
+    color: #FFFFFF;
 }
 
 /* Dark backgrounds for the main content areas */
@@ -1383,8 +1349,7 @@ body.dark-mode .classes-section,
 body.dark-mode .who-can-join,
 body.dark-mode .events-section,
 body.dark-mode .news-section,
-body.dark-mode .contact-section,
-body.dark-mode .mission-content {
+body.dark-mode .contact-section {
     background-color: #101D35;
     color: #E2E8F0;
 }
@@ -1396,7 +1361,7 @@ body.dark-mode .class-card,
 body.dark-mode .event-card,
 body.dark-mode .news-article,
 body.dark-mode .contact-form-container {
-    
+
     background-color: #1B2A44;
     color: #E2E8F0;
 }
@@ -1411,16 +1376,17 @@ body.dark-mode .values-heading h2,
 body.dark-mode .class-content h3,
 body.dark-mode .event-content h3,
 body.dark-mode .news-article-content h3,
-body.dark-mode .contact-form-container h3 {
+body.dark-mode .contact-form-container h3
+{
     color: #FFFFFF;
 }
 
 /* Make paragraphs and descriptions readable */
-body.dark-mode p,
+body.dark-mode p:not(.sub-title),
 body.dark-mode .class-details p,
-body.dark-mode label,
-body.dark-mode .class-details strong {
-    color: #CBD5E1;
+body.dark-mode .class-details strong,
+body.dark-mode label {
+    color: #FFFFFF;
 }
 
 /* Dark styling for form fields */

@@ -163,3 +163,87 @@ if (themeToggle) {
 
     });
 }
+
+// ==================================
+// CONTACT FORM TXT RECEIPT
+// Creates a downloadable receipt when
+// a visitor submits the contact form
+// ==================================
+
+// Get the contact form and response message
+const contactForm = document.getElementById("contact-form");
+const formResponse = document.getElementById("form-response");
+
+// Only run this code if the contact form exists
+if (contactForm) {
+
+    // Handle the form submission
+    contactForm.addEventListener("submit", function(event) {
+
+        // Prevent the page from refreshing
+        event.preventDefault();
+
+        // Get the information entered by the visitor
+        const visitorName = document.getElementById("visitor-name").value;
+        const visitorEmail = document.getElementById("visitor-email").value;
+        const instrument = document.getElementById("instrument").value;
+        const lessonType = document.getElementById("lesson-type").value;
+        const visitorMessage = document.getElementById("visitor-message").value;
+
+        // Get the current date and time
+        const enquiryDate = new Date().toLocaleString();
+
+        // Create the contents of the TXT receipt
+        const receiptContent = `
+MELODY ACADEMY
+ENQUIRY CONFIRMATION
+==============================
+
+Name: ${visitorName}
+Email: ${visitorEmail}
+Instrument: ${instrument}
+Lesson Type: ${lessonType}
+
+Message:
+${visitorMessage}
+
+Date of Enquiry: ${enquiryDate}
+
+Thank you for contacting Melody Academy!
+We appreciate your interest in our music lessons.
+
+We shall contact you shortly!
+
+==============================
+        `;
+
+        // Create a text file containing the enquiry information
+        const receipt = new Blob([receiptContent], {
+            type: "text/plain"
+        });
+
+        // Create a temporary download link
+        const downloadLink = document.createElement("a");
+
+        downloadLink.href = URL.createObjectURL(receipt);
+        downloadLink.download = "Melody_Academy_Enquiry.txt";
+
+        // Download the TXT receipt
+        downloadLink.click();
+
+        // Release the temporary URL after the download starts
+        setTimeout(function() {
+            URL.revokeObjectURL(downloadLink.href);
+        }, 1000);
+
+        // Display a confirmation message
+        formResponse.textContent =
+            "Your enquiry confirmation has been downloaded! Thank you for contacting Melody Academy.";
+
+        // Clear the form after submission
+        contactForm.reset();
+
+    });
+
+}
+
